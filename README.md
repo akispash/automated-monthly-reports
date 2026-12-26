@@ -2,7 +2,6 @@
 
 ![CI](https://github.com)
 
-
 A modular Python ETL utility that parses, cleans, and aggregates fleet route Excel workbooks to generate ranked monthly financial and operational summaries.
 
 ## Key Features
