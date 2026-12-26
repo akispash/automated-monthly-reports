@@ -1,6 +1,6 @@
 # Automated Monthly Reports
 
-![CI](https://github.com)
+![CI](https://github.com/akispash/automated-monthly-reports/tree/main)
 
 A modular Python ETL utility that parses, cleans, and aggregates fleet route Excel workbooks to generate ranked monthly financial and operational summaries.
 
@@ -12,7 +12,7 @@ A modular Python ETL utility that parses, cleans, and aggregates fleet route Exc
 
 ## Quickstart
 ```bash
-git clone https://github.com
+git clone https://github.com/akispash/automated-monthly-reports/tree/main
 cd automated-monthly-reports
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\Activate.ps1
