@@ -1,38 +1,34 @@
-# automated-monthly-reports
+# Automated Monthly Reports
 
-[![CI](https://github.com/akispash/automated-monthly-reports/actions/workflows/ci.yml/badge.svg)](https://github.com/akispash/automated-monthly-reports/actions/workflows/ci.yml)
+![CI](https://github.com)
 
-One-line: Python utility to aggregate taxi route Excel reports and produce ranked summaries.
+A modular Python ETL utility that parses, cleans, and aggregates fleet route Excel workbooks to generate ranked monthly financial and operational summaries.
 
-## Features
-- Read Excel reports with configurable sheet names and column conventions.
-- Two flows:
-  - Flow A: workbook with sheets "Ανάλυση ανά δρομολόγιο" + "Σύνολο ανά αυτοκίνητο".
-  - Flow B: wide month sheet (dates × routes) + fares mapping sheet.
-- CLI wrapper: detect layout automatically or run explicit mode.
-- Unit tests and CI included.
+## Key Features
+- **Flexible ETL Parsing:** Ingests structured Excel workbooks with configurable sheet names and column mappings.
+- **Dual Processing Flows:** Supports both pre-grouped summary sheets (Flow A) and wide matrix schedules mapped against fare tables (Flow B).
+- **Automated CLI:** Includes a command-line wrapper with automatic layout detection and explicit execution modes.
+- **Quality Assurance:** Backed by automated unit tests (`pytest`) and GitHub Actions CI.
 
 ## Quickstart
-1. Clone:
-   git clone https://github.com/akispash/automated-monthly-reports.git
-2. Create & activate venv:
-   python -m venv .venv
-   source .venv/bin/activate   # Windows: .\.venv\Scripts\Activate.ps1
-3. Install:
-   python -m pip install --upgrade pip
-   python -m pip install --upgrade build setuptools wheel
-   python -m pip install -e .
-   # αν υπάρχει requirements.txt (προαιρετικό)
-   python -m pip install -r requirements.txt
-5. Run (auto detect):
-   python -m src.automated_reports.report_cli --input "Δρομολόγια Ταξι 25-26.xlsx"
+```bash
+git clone https://github.com
+cd automated-monthly-reports
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\Activate.ps1
+pip install -e .
+pip install -r requirements.txt
+```
 
-Examples:
-- Flow A:
-  python -m src.automated_reports.report_cli --input "Αναφορά_Οκτώβριος.xlsx" --mode flowA --output "Κατάταξη_Οκτώβριος.xlsx"
+## Usage
+```bash
+python -m automated_monthly_reports.report_cli --input "input_routes.xlsx" --output "monthly_summary.xlsx"
+```
 
-- Flow B:
-  python -m src.automated_reports.report_cli --input "Δρομολόγια Ταξι 25-26.xlsx" --mode wide --month "Οκτώβριος" --fares-sheet "Δρομολόγια" --output "Αναφορά_Οκτώβριος.xlsx"
-
-## Tests
-Run locally:
+## Testing & Security Practices
+Run the automated test suite locally:
+```bash
+pytest
+```
+- **Data Integrity:** Validates schema structure and handles missing values safely during aggregation.
+- **Local Execution:** Processes sensitive operational and financial spreadsheets offline without exposing data to external endpoints.
