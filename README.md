@@ -1,6 +1,6 @@
 # Automated Monthly Reports
 
-![CI](https://github.com)
+[![CI](https://github.com/akispash/automated-monthly-reports/actions/workflows/ci.yml/badge.svg)](https://github.com/akispash/automated-monthly-reports/actions/workflows/ci.yml)
 
 A modular Python ETL utility that parses, cleans, and aggregates fleet route Excel workbooks to generate ranked monthly financial and operational summaries.
 
